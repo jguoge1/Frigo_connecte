@@ -1,0 +1,12 @@
+.venv/
+runs/
+*.pt
+__pycache__/
+.vscode/
+
+# Ignorer les archives zip et les fichiers extraits du dataset
+*.zip
+*.tar
+*.gz
+Grocery Store.*/
+datasets/

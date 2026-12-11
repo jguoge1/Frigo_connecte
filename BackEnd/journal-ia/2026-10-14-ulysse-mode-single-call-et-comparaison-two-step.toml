@@ -1,0 +1,9 @@
+date = 2026-10-14
+a_quoi = "Mode single_call et comparaison two_step / single_call (eval --mode compare, coût/jetons/latence par ticket)"
+outil = "Claude — Claude Opus"
+par_qui = "Ulysse"
+lien = "SCRUM-119"
+
+# Les deux champs suivants sont écrits par l'humain, pas par l'IA.
+verifie = "après revérification de la matrice de choix technique et la découverte de la discontinuation de Pixtral 12B, j'ai jugé qu'il fallait tester en détail pour reconsidérer nos choix faits avant"
+gain = "je veux pouvoir tester vite pour mettre l'équipe sur la bonne voie pour le setup de Scaleway car cela va prendre du temps vu que nous sommes inexpérimentés sur cette plateforme"

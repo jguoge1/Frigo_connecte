@@ -1,0 +1,9 @@
+date = 2026-10-14
+a_quoi = "Rédaction de la description de MR, mise à jour des tickets Jira SCRUM-119 / 125 / 103 (description, commentaires d'avancement) et des messages de commit"
+outil = "Claude — Claude Opus"
+par_qui = "Ulysse"
+lien = "SCRUM-119, !1"
+
+# Les deux champs suivants sont écrits par l'humain, pas par l'IA.
+verifie = "tickets, commits, merge request relus et corrigés"
+gain = "temps, rédaction claire, mise en forme de qualité pour que l'équipe puisse facilement review le code"

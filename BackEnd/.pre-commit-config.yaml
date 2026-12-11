@@ -1,0 +1,43 @@
+# Local checks, same as the CI. Install once:  uv run pre-commit install
+# Every commit: lint + format, no .env or large files. Every push: tests + AI journal.
+# Emergency: git commit --no-verify / git push --no-verify (the CI still checks).
+default_install_hook_types: [pre-commit, pre-push]
+
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+        stages: [pre-commit]
+
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+        stages: [pre-commit]
+
+      - id: staged-files
+        name: pas de .env ni de gros fichier
+        entry: uv run python scripts/check_staged_files.py
+        language: system
+        stages: [pre-commit]
+
+      - id: pytest
+        name: pytest
+        entry: uv run pytest -q
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+
+      - id: journal-ia
+        name: journal d'usage de l'IA
+        entry: uv run python journal-ia/journal_ia.py check --range origin/main..HEAD
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

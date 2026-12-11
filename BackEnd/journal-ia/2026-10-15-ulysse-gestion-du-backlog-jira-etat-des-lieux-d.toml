@@ -1,0 +1,11 @@
+date = 2026-10-15
+a_quoi = "Gestion du backlog Jira : état des lieux du sprint actif, création de 6 tickets design (SCRUM-138 à 143) avec critères d'acceptation et dépendances, SCRUM-60 passé dans le sprint actif, répartition de 13 tickets dans l'équipe"
+outil = "Claude (connecteur Jira)"
+par_qui = "Ulysse"
+lien = "SCRUM-138, SCRUM-139, SCRUM-140, SCRUM-141, SCRUM-142, SCRUM-143, SCRUM-60"
+# Où l'IA a servi : code, tests, config, doc, commit, mr, jira, rendu, recherche, autre
+support = ["jira"]
+
+# Les deux champs suivants sont écrits par l'humain, pas par l'IA.
+verifie = "Update jira vérifiée, tickets relus, timeline vérifiée"
+gain = "Environ 2h de travail, la rédaction de ticket jira est longue et fastidieuse."

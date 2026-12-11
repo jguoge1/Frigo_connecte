@@ -1,0 +1,10 @@
+date = 2026-10-14
+a_quoi = "Extension du journal d'usage de l'IA : champ support, contrôle de la description de MR en CI, nouveau modèle de MR, règles AGENTS.md, tests (tests/test_journal_ia.py)"
+outil = "Claude — Claude Opus"
+par_qui = "Ulysse"
+lien = ""
+support = ["code", "tests", "config", "doc", "commit", "mr"]
+
+# Les deux champs suivants sont écrits par l'humain, pas par l'IA.
+verifie = "code relu, vérification en ligne de ce qui se fait en termes de pipeline git"
+gain = "apprentissage par observation du code et des processus des pipelines GitLab, rapidité d'exécution pour réparer la faille dans le journal d'IA automatique"

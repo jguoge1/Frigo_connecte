@@ -1,0 +1,9 @@
+date = 2026-10-14
+a_quoi = "Vérification de conformité du module avec la matrice de choix (onglet OCR) et recherche du remplaçant de Pixtral 12B (fin de vie Scaleway)"
+outil = "Claude — Claude Opus"
+par_qui = "Ulysse"
+lien = "SCRUM-119"
+
+# Les deux champs suivants sont écrits par l'humain, pas par l'IA.
+verifie = "quand j'ai vu qu'il était impossible de contourner la disparition de Pixtral au 1er octobre, j'ai cherché s'il y avait une solution que je n'avais pas considérée"
+gain = "pas grand-chose pour Pixtral, m'a permis de réaliser que j'avais fait des erreurs et de les corriger"

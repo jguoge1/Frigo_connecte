@@ -1,0 +1,9 @@
+date = 2026-10-12
+a_quoi = "Mise en place du journal d'usage de l'IA : AGENTS.md, CLAUDE.md, outil journal_ia.py, pipeline GitLab CI, modèle de MR"
+outil = "Claude (Claude Opus)"
+par_qui = "Ulysse"
+lien = ""
+
+# Les deux champs suivants sont écrits par l'humain, pas par l'IA.
+verifie = "relecture des .md et du script, test du script en local"
+gain = "gain de rapidité énorme, la protection de la branche main étant urgente il est préférable de le faire vite et d'apprendre mieux les options git plus tard, c'est un document à destination des agents IA : la réalisation de ces derniers par un agent IA est plus efficace, sécurité "

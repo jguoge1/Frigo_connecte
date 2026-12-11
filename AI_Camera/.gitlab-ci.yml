@@ -1,0 +1,35 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+stages:
+  - verif
+  - journal
+
+# Bloque si une entrée est incomplète, ou si des commits assistés par IA
+# arrivent sans entrée de journal.
+journal-ia:verifier:
+  stage: verif
+  image: python:3.12
+  variables:
+    GIT_DEPTH: "0"
+  script:
+    - python journal-ia/journal_ia.py check --ci
+
+# Sur main : journal à jour en CSV + tableau Markdown (onglet Artefacts du pipeline).
+journal-ia:generer:
+  stage: journal
+  image: python:3.12
+  script:
+    - python journal-ia/journal_ia.py build -o journal-ia.csv --md journal-ia.md
+  artifacts:
+    name: journal-ia-$CI_PROJECT_NAME
+    paths:
+      - journal-ia.csv
+      - journal-ia.md
+    expire_in: 1 year
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

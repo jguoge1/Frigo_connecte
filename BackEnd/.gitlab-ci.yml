@@ -1,0 +1,127 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+stages:
+  - verif
+  - test
+  - journal
+
+default:
+  interruptible: true
+
+variables:
+  UV_VERSION: "0.11.32"
+  UV_CACHE_DIR: "$CI_PROJECT_DIR/.uv-cache"
+  UV_LINK_MODE: copy
+  UV_PYTHON_DOWNLOADS: never
+
+# Python 3.12 + uv, dependencies from uv.lock (cached between pipelines).
+.uv:
+  image: python:3.12  # full image: includes git, needed by tests/test_journal_ia.py
+  before_script:
+    - pip install --quiet --root-user-action=ignore "uv==$UV_VERSION"
+    - uv sync --frozen
+  cache:
+    key:
+      files: [uv.lock]
+    paths: [.uv-cache]
+
+# ---------- verif ----------
+
+# Bloque si une entrée est incomplète, ou si des commits assistés par IA
+# arrivent sans entrée de journal.
+journal-ia:verifier:
+  stage: verif
+  image: python:3.12
+  variables:
+    GIT_DEPTH: "0"
+  script:
+    - python journal-ia/journal_ia.py check --ci
+
+lint:
+  stage: verif
+  extends: .uv
+  script:
+    - uv run ruff check .
+    - uv run ruff format --check .
+
+# Fails on any known vulnerability in runtime dependencies (uv.lock).
+# To accept one knowingly: add `--ignore-vuln <ID>` with a comment explaining why.
+# Blocking only when the MR/push changes the dependencies (or on a scheduled pipeline):
+# elsewhere a newly published advisory shows as a warning instead of blocking unrelated work.
+dependances:audit:
+  stage: verif
+  extends: .uv
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - changes: [uv.lock, pyproject.toml]
+    - allow_failure: true
+  before_script:
+    - pip install --quiet --root-user-action=ignore "uv==$UV_VERSION"
+  script:
+    - uv export --frozen --no-dev --no-emit-project --format requirements-txt -o requirements-audit.txt
+    - uvx pip-audit==2.9.0 -r requirements-audit.txt --disable-pip --progress-spinner off
+
+# Scans the full git history; a committed secret fails the pipeline.
+# False positive: add its fingerprint to .gitleaksignore.
+secrets:
+  stage: verif
+  image:
+    name: zricethezav/gitleaks:v8.28.0
+    entrypoint: [""]
+  variables:
+    GIT_DEPTH: "0"
+  script:
+    - gitleaks git --redact --no-banner --verbose --report-format junit --report-path gitleaks.xml .
+  artifacts:
+    when: always
+    reports:
+      junit: gitleaks.xml
+
+# ---------- test ----------
+
+tests:
+  stage: test
+  extends: .uv
+  needs: []  # starts right away, in parallel with the verif jobs
+  services:
+    - name: postgres:18-alpine
+      alias: postgres
+  variables:
+    POSTGRES_USER: frig0
+    POSTGRES_PASSWORD: frig0
+    POSTGRES_DB: frig0_test
+    DATABASE_URL: postgresql+asyncpg://frig0:frig0@postgres:5432/frig0_test
+    ENVIRONMENT: test
+  script:
+    # Migrations: full schema, no drift with the models, reversible.
+    - uv run alembic upgrade head
+    - uv run alembic check
+    - uv run alembic downgrade base
+    - uv run alembic upgrade head
+    - uv run pytest --junitxml=pytest-report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: pytest-report.xml
+
+# ---------- journal ----------
+
+# Sur main : journal à jour en CSV + tableau Markdown (onglet Artefacts du pipeline).
+journal-ia:generer:
+  stage: journal
+  image: python:3.12
+  script:
+    - python journal-ia/journal_ia.py build -o journal-ia.csv --md journal-ia.md
+  artifacts:
+    name: journal-ia-$CI_PROJECT_NAME
+    paths:
+      - journal-ia.csv
+      - journal-ia.md
+    expire_in: 1 year
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

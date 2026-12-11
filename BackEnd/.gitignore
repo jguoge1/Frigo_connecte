@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.db
+celerybeat-schedule*
+.idea/
+.vscode/
+
+# CI
+.uv-cache/
+requirements-audit.txt
+pytest-report.xml
+gitleaks.xml

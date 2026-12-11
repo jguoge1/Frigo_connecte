@@ -1,0 +1,9 @@
+date = 2026-10-14
+a_quoi = "Tests du module OCR (tests/ocr) avec traces lisibles des entrées/sorties comme preuve de fonctionnement"
+outil = "Claude — Claude Opus"
+par_qui = "Ulysse"
+lien = "SCRUM-119"
+
+# Les deux champs suivants sont écrits par l'humain, pas par l'IA.
+verifie = "testé avec le jeu de données de test, pré API IA, code relu"
+gain = "rapidité pour aider à mieux tester les autres fonctionnalités"

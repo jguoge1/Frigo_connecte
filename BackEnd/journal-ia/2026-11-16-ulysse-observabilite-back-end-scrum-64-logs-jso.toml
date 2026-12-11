@@ -1,0 +1,10 @@
+date = 2026-11-16
+a_quoi = "Observabilité back end (SCRUM-64) : logs JSON avec request id (API et worker Celery), suivi d'erreurs via le SDK Sentry sans données personnelles, tests, section README ; description de MR, message de commit et commentaire Jira"
+outil = "Claude Code — Claude Opus"
+par_qui = "Ulysse"
+lien = "SCRUM-64"
+support = ["code", "tests", "config", "doc", "commit", "mr", "jira"]
+
+# Les deux champs suivants sont écrits par l'humain, pas par l'IA.
+verifie = "Code relu et plusieurs error logs testés"
+gain = "Temps et plus d'issues couvertes que si je l'avais fait moi-même"

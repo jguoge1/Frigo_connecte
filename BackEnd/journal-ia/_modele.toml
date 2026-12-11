@@ -1,0 +1,16 @@
+# Copier ce fichier en journal-ia/AAAA-MM-JJ-<prenom>-<sujet>.toml (sans le « _ » initial).
+date = 2026-10-12
+a_quoi = "Exploration de trois architectures possibles pour le pipeline d'inférence"
+outil = "Claude"
+par_qui = "Prénom"
+lien = "SCRUM-84"
+# Où l'IA a servi : code, tests, config, doc, commit, mr, jira, rendu, recherche, autre
+support = ["recherche"]
+
+# Écrit par l'humain, pas par l'IA.
+verifie = """
+Chaque option recoupée avec la documentation officielle ; deux écartées après test.
+"""
+gain = """
+Deux jours d'exploration ramenés à trois heures.
+"""

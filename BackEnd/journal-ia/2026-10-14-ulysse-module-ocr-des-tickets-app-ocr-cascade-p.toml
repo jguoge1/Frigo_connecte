@@ -1,0 +1,9 @@
+date = 2026-10-14
+a_quoi = "Module OCR des tickets (app/ocr) : cascade PDF natif → vision → normalisation LLM, contrôles total/lignes, CLI extract/init-truth/eval, README FR, .env.example"
+outil = "Claude — Claude Opus"
+par_qui = "Ulysse"
+lien = "SCRUM-119, SCRUM-125"
+
+# Les deux champs suivants sont écrits par l'humain, pas par l'IA.
+verifie = "testé avec le jeu de données de test, pré API IA, code relu et audité, nécessite le lien API et des tickets de test pour être sûrs"
+gain = "rapidité, cela a reproduit une architecture déjà réalisée en C# pour un autre projet"

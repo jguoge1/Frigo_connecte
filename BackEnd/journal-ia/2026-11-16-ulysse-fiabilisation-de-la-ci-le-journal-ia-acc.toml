@@ -1,0 +1,10 @@
+date = 2026-11-16
+a_quoi = "Fiabilisation de la CI : le journal IA accepte un trailer citant une entrée existante, audit des dépendances bloquant seulement si les dépendances changent, hooks git locaux (pre-commit), README ; message de commit et description de MR"
+outil = "Claude Code — Claude Opus"
+par_qui = "Ulysse"
+lien = "SCRUM-61"
+support = ["code", "tests", "config", "doc", "commit", "mr"]
+
+# Les deux champs suivants sont écrits par l'humain, pas par l'IA.
+verifie = "Logique du pipeline relue, vérification demandes"
+gain = "Temps, aucune connaissance en pipeline git, maintenant plus"

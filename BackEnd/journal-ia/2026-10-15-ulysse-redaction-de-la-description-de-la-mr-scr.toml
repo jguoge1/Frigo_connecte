@@ -1,0 +1,11 @@
+date = 2026-10-15
+a_quoi = "Rédaction de la description de la MR SCRUM-61 (CI back end) à partir du modèle de MR : section journal, tableau des jobs, tests et actions après merge"
+outil = "Claude Code — Claude Opus"
+par_qui = "Ulysse"
+lien = "SCRUM-61"
+# Où l'IA a servi : code, tests, config, doc, commit, mr, jira, rendu, recherche, autre
+support = ["mr"]
+
+# Les deux champs suivants sont écrits par l'humain, pas par l'IA.
+verifie = "Tout a été relu dans la merge request, et vérifié"
+gain = "Une belle présentation rapide, des commentaires qui passent le pipeline"

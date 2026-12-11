@@ -1,0 +1,11 @@
+date = 2026-10-15
+a_quoi = "Pipeline CI back end (SCRUM-61) : jobs lint (ruff), tests (migrations Alembic + pytest sur PostgreSQL 18 éphémère), audit des dépendances (pip-audit) et détection de secrets (gitleaks) dans .gitlab-ci.yml ; section CI du README ; commentaire et statut du ticket Jira SCRUM-61"
+outil = "Claude Code — Claude Opus"
+par_qui = "Ulysse"
+lien = "SCRUM-61"
+# Où l'IA a servi : code, tests, config, doc, commit, mr, jira, rendu, recherche, autre
+support = ["config", "doc", "commit", "jira"]
+
+# Les deux champs suivants sont écrits par l'humain, pas par l'IA.
+verifie = "Code relu, testé par IA et manuellement, vérification que ça ne trigger pas sur des faux positifs"
+gain = "Rapide et efficace, mon premier essai était à côté de la plaque, cela m'a permis de comprendre réellement ce que c'était vraiment"
